@@ -1,10 +1,22 @@
-# Sudoku Solver (FCC Quality Assurance Project)
+# 🚀 Sudoku Solver
+
+**FCC Quality Assurance Project**
 
 API que valida, resuelve y verifica el juego de sudoku 9x9 usando backtracking. Corresponde al proyecto "Sudoku Solver" del certificado Quality Assurance de freeCodeCamp.
 
 API that validates, solves and checks 9x9 sudoku puzzles using backtracking. It implements the "Sudoku Solver" project of the freeCodeCamp Quality Assurance certificate.
 
-## Características / Features
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Mocha](https://img.shields.io/badge/Mocha-8D6748?style=for-the-badge&logo=mocha&logoColor=white)
+![Chai](https://img.shields.io/badge/Chai-A30701?style=for-the-badge&logo=chai&logoColor=white)
+![freeCodeCamp](https://img.shields.io/badge/freeCodeCamp-0A0A23?style=for-the-badge&logo=freecodecamp&logoColor=white)
+![tests](https://img.shields.io/badge/tests-26%2F26-brightgreen?style=for-the-badge)
+
+---
+
+## 📋 Características / Features
 
 - Resolución de puzzles de 81 caracteres (`1-9` y `.`) mediante backtracking.
 - Validación de largo, caracteres y conflictos en celdas fijas antes de resolver.
@@ -16,7 +28,9 @@ API that validates, solves and checks 9x9 sudoku puzzles using backtracking. It 
 - Checks a single move against row, column and 3x3 region.
 - Detailed conflict report: `row`, `column`, `region`.
 
-## Inicio rápido / Quick Start
+---
+
+## ⚡ Inicio rápido / Quick Start
 
 ```bash
 npm install
@@ -28,22 +42,26 @@ Luego abre `http://localhost:3000`.
 
 Then open `http://localhost:3000`.
 
-> El `sample.env` ya incluye `PORT=3000`. Para correr los tests, activa `NODE_ENV=test` en `.env`.
+> 💡 El `sample.env` ya incluye `PORT=3000`. Para correr los tests, activa `NODE_ENV=test` en `.env`.
 >
-> `sample.env` already includes `PORT=3000`. To run the tests, enable `NODE_ENV=test` in `.env`.
+> 💡 `sample.env` already includes `PORT=3000`. To run the tests, enable `NODE_ENV=test` in `.env`.
 
-## Configuración / Configuration
+---
 
-| Variable | Uso / Usage |
+## 🛠️ Configuración / Configuration
+
+| 🔧 Variable | 📝 Uso / Usage |
 |----------|-------------|
 | `PORT` | Puerto del servidor (por defecto `3000`) / Server port (default `3000`). |
 | `NODE_ENV=test` | Activa el runner de tests y el endpoint `/_api/get-tests`, que freeCodeCamp usa para leer los resultados / Enables the test runner and the `/_api/get-tests` endpoint used by freeCodeCamp to read results. |
 
-## API
+---
+
+## 🔌 API
 
 Ambos endpoints reciben JSON y devuelven JSON. / Both endpoints receive and return JSON.
 
-### `POST /api/solve`
+### 📥 POST /api/solve
 
 Resuelve un puzzle. / Solves a puzzle.
 
@@ -59,11 +77,11 @@ Response / Respuesta:
 {"solution":"135762984946381257728459613694517832812936745357824196473298561581673429269145378"}
 ```
 
-### `POST /api/check`
+### 📥 POST /api/check
 
 Verifica si un valor es válido en una coordenada. / Checks whether a value is valid at a coordinate.
 
-| Campo / Field | Descripción |
+| 🔑 Campo / Field | 📝 Descripción |
 |---------------|-------------|
 | `puzzle` | Puzzle de 81 caracteres / 81-character puzzle |
 | `coordinate` | Coordenada de `A1` a `I9` / Coordinate from `A1` to `I9` |
@@ -87,7 +105,7 @@ Respuesta con conflicto / Conflict response:
 {"valid":false,"conflict":["row","column","region"]}
 ```
 
-### Errores / Errors
+### ❌ Errores / Errors
 
 | Caso / Case | Respuesta / Response |
 |-------------|----------------------|
@@ -99,7 +117,9 @@ Respuesta con conflicto / Conflict response:
 | Valor inválido / Invalid value | `{"error":"Invalid value"}` |
 | Puzzle no resoluble / Unsolvable puzzle | `{"error":"Puzzle cannot be solved"}` |
 
-## Tests / Pruebas
+---
+
+## ✅ Tests / Pruebas
 
 ```bash
 npm test
@@ -111,13 +131,15 @@ Resultado: **12 unit tests + 14 functional tests = 26 passing**.
 
 Result: **12 unit tests + 14 functional tests = 26 passing**.
 
-> freeCodeCamp lee los resultados vía `/_api/get-tests` cuando el servidor corre con `NODE_ENV=test`.
+> 💡 freeCodeCamp lee los resultados vía `/_api/get-tests` cuando el servidor corre con `NODE_ENV=test`.
 >
-> freeCodeCamp reads the results via `/_api/get-tests` when the server runs with `NODE_ENV=test`.
+> 💡 freeCodeCamp reads the results via `/_api/get-tests` when the server runs with `NODE_ENV=test`.
 
-## Estructura de archivos / File structure
+---
 
-| Archivo / File | Descripción |
+## 📁 Estructura / File structure
+
+| 📄 Archivo / File | 📝 Descripción |
 |----------------|-------------|
 | `controllers/sudoku-solver.js` | Validación, checks por fila/columna/región y backtracking / Validation, row/column/region checks and backtracking. |
 | `controllers/puzzle-strings.js` | Puzzles de ejemplo (módulo ESM) / Sample puzzles (ESM module). |
@@ -125,13 +147,17 @@ Result: **12 unit tests + 14 functional tests = 26 passing**.
 | `tests/1_unit-tests.js` | Unit tests del solver / Solver unit tests. |
 | `tests/2_functional-tests.js` | Functional tests de los endpoints / Endpoint functional tests. |
 
-## Notas técnicas / Technical notes
+---
+
+## 💡 Notas técnicas / Technical notes
 
 **ES:** El solver detecta conflictos en celdas fijas con `_hasConflicts` ANTES de ejecutar el backtracking; de otro modo, puzzles con duplicados en filas dadas "resolverían" y producirían una solución inválida. En `/api/check`, los checks de fila, columna y región ignoran la celda propia (`i !== column`, `i !== row`, etc.), replicando el comportamiento que fCC espera: colocar un valor ya presente en la misma celda da `valid: true`. `puzzle-strings.js` está escrito como ESM y el test runner de chai no carga Babel, por eso los tests traen las strings de puzzle inline en lugar de importarlas.
 
 **EN:** The solver detects conflicts in given cells with `_hasConflicts` BEFORE running backtracking; otherwise puzzles with duplicates in given rows would "solve" into an invalid solution. In `/api/check`, the row, column and region checks ignore the cell itself (`i !== column`, `i !== row`, etc.), replicating the behavior fCC expects: placing a value already present in the same cell returns `valid: true`. `puzzle-strings.js` is written as ESM and the chai test runner does not load Babel, so the tests carry the puzzle strings inline instead of importing them.
 
-## Enlaces / Links
+---
 
-- Challenge en freeCodeCamp: https://www.freecodecamp.org/learn/quality-assurance/quality-assurance-projects/sudoku-solver
-- Repositorio GitHub: https://github.com/AMluisXVI/fcc-project-sudoku-solver
+## 🔗 Enlaces / Links
+
+[![Challenge](https://img.shields.io/badge/Challenge-freeCodeCamp-0A0A23?style=for-the-badge&logo=freecodecamp&logoColor=white)](https://www.freecodecamp.org/learn/quality-assurance/quality-assurance-projects/sudoku-solver)
+[![Repo](https://img.shields.io/badge/Repo-GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AMluisXVI/fcc-project-sudoku-solver)
